@@ -18,12 +18,20 @@ public class EcommerceSteps {
     ProductApiClient apiClient = new ProductApiClient();
     String apiReturnedProduct;
 
-    @Given("the user launches the e-commerce application")
-    public void the_user_launches_the_ecommerce_application() {
-        if (BaseClass.getDriver() != null) {
-            Assert.assertTrue(BaseClass.getDriver().getTitle().contains("Automation Exercise"));
-        }
+//    @Given("the user launches the e-commerce application")
+//    public void the_user_launches_the_ecommerce_application() {
+//        if (BaseClass.getDriver() != null) {
+//            Assert.assertTrue(BaseClass.getDriver().getTitle().contains("Automation Exercise"));
+//        }
+//    }
+@Given("the user launches the e-commerce application")
+public void the_user_launches_the_ecommerce_application() {
+    if (BaseClass.getDriver() != null) {
+        new org.openqa.selenium.support.ui.WebDriverWait(BaseClass.getDriver(), java.time.Duration.ofSeconds(15))
+                .until(org.openqa.selenium.support.ui.ExpectedConditions.titleContains("Automation Exercise"));
+        Assert.assertTrue(BaseClass.getDriver().getTitle().contains("Automation Exercise"));
     }
+}
 
     @When("the user logs in with valid credentials from config")
     public void the_user_logs_in_with_valid_credentials_from_config() {
