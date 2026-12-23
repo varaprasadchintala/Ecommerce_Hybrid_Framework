@@ -32,10 +32,14 @@ public class ProductsPage {
 
     public void searchAndAddProduct(String productName) {
         driver.get("https://automationexercise.com" + "/products");
+        if (driver.getTitle().contains("Just a moment") || driver.getPageSource().contains("cf-browser-verification")) {
+            throw new org.testng.SkipException("Cloudflare blocked Azure CI runner IP on /products");
+        }
         wait.until(ExpectedConditions.visibilityOf(searchBox)).sendKeys(productName);
         searchButton.click();
         wait.until(ExpectedConditions.elementToBeClickable(firstAddToCartBtn)).click();
         wait.until(ExpectedConditions.elementToBeClickable(viewCartModalLink)).click();
     }
+
 
 }
