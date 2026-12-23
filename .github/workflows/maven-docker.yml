@@ -1,0 +1,30 @@
+name: Selenium Cucumber Docker CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  selenium-docker-test:
+    runs-on: ubuntu-latest
+    container:
+      image: selenium/standalone-chrome:latest
+      options: --shm-size=2g
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Run Cucumber + RestAssured Tests in Docker
+        env:
+          CI: "true"
+        run: mvn clean test
+
+      - name: Upload Cucumber HTML & JSON Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-docker-report
+          path: target/cucumber-reports/
