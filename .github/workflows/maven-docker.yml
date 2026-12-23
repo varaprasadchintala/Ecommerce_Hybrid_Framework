@@ -17,10 +17,12 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Run Cucumber + RestAssured Tests in Docker
+      - name: Install Maven & Run Cucumber + RestAssured Tests in Docker
         env:
           CI: "true"
-        run: mvn clean test
+        run: |
+          apt-get update && apt-get install -y maven
+          mvn clean test
 
       - name: Upload Cucumber HTML & JSON Reports
         if: always()
