@@ -46,6 +46,8 @@ public class BaseClass {
             ChromeOptions chromeOptions = new ChromeOptions();
             chromeOptions.setPageLoadStrategy(PageLoadStrategy.EAGER);
             chromeOptions.addArguments("--remote-allow-origins=*");
+// Block third-party Google ad popups/vignettes from intercepting UI clicks
+            chromeOptions.addArguments("--host-resolver-rules=MAP *.doubleclick.net 127.0.0.1, MAP *.googlesyndication.com 127.0.0.1");
 
             if ("true".equalsIgnoreCase(System.getenv("CI"))) {
                 chromeOptions.addArguments("--headless=new");
@@ -53,7 +55,7 @@ public class BaseClass {
                 chromeOptions.addArguments("--disable-dev-shm-usage");
                 chromeOptions.addArguments("--window-size=1920,1080");
             }
-            driver.set(new ChromeDriver(chromeOptions));
+            driver.set(new ChromeDriver(chromeOptions));;
 
         }
         getDriver().manage().window().maximize();
