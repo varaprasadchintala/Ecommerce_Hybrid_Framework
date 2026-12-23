@@ -1,5 +1,7 @@
 package pages;
 
+import java.util.List;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -21,6 +23,14 @@ public class CartPage {
 
     @FindBy(xpath = "//a[contains(text(),'Proceed To Checkout')]")
     private WebElement proceedToCheckoutBtn;
+
+    public void clearCartIfNotEmpty() {
+        driver.get("https://automationexercise.com" + "/view_cart");
+        List<WebElement> deleteButtons = driver.findElements(By.cssSelector(".cart_quantity_delete"));
+        for (WebElement btn : deleteButtons) {
+            btn.click();
+        }
+    }
 
     public String getCartProductName() {
         return cartProductTitle.getText();
