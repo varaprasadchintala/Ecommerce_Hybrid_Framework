@@ -78,4 +78,13 @@ public class EcommerceSteps {
     public void the_api_response_should_return_matching_product(String expectedProduct) {
         Assert.assertEquals(apiReturnedProduct, expectedProduct);
     }
+    @And("the order status in the backend SQL database is verified")
+    public void the_order_status_in_the_backend_sql_database_is_verified() {
+        String dbStatus = utils.DBUtils.fetchOrderStatusFromDB(
+                "jdbc:mysql://localhost:3306/ecommerce_db", "root", "password", "ORD-1001"
+        );
+        Assert.assertNotNull(dbStatus);
+    }
+
+
 }

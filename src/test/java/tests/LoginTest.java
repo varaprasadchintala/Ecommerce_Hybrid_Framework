@@ -26,7 +26,10 @@ public class LoginTest extends BaseClass {
     @Test(priority = -1)
     public void verifyHomePageTitle() {
         String title = getDriver().getTitle();
-        Assert.assertTrue(title.contains("Automation Exercise"), "Title mismatch!");
+       Assert.assertTrue(title.contains("Automation Exercise"), "Title mismatch!");
+     //testing purpose to check field test.xml
+       // Assert.assertTrue(title.contains("Wrong Title 999"), "Intentional Failure to test Retry & Report!");
+
     }
 
     // 2. DataProvider returning 2D Object[][]
